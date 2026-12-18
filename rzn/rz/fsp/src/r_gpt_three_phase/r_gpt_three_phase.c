@@ -363,6 +363,13 @@ fsp_err_t R_GPT_THREE_PHASE_DutyCycleSet (three_phase_ctrl_t * const       p_ctr
                 p_instance_ctrl->p_reg[ch]->GTCCR[GPT_THREE_PHASE_PRV_GTCCRD] = p_duty_cycle->duty_buffer[ch];
                 p_instance_ctrl->p_reg[ch]->GTCCR[GPT_THREE_PHASE_PRV_GTCCRF] = p_duty_cycle->duty_buffer[ch];
             }
+
+            /* Clear OADTY/OBDTY */
+#if 1U == BSP_FEATURE_GPT_REGISTER_MASK_TYPE
+            p_reg->GTUDDTYC &= (uint32_t) ~(R_GPT7_GTUDDTYC_OADTY_Msk | R_GPT7_GTUDDTYC_OBDTY_Msk);
+#elif 2U == BSP_FEATURE_GPT_REGISTER_MASK_TYPE
+            p_reg->GTUDDTYC &= (uint32_t) ~(R_GPT09_0_GTUDDTYC_OADTY_Msk | R_GPT09_0_GTUDDTYC_OBDTY_Msk);
+#endif
         }
     }
 
