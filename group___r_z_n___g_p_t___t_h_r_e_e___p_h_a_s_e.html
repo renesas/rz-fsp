@@ -37,7 +37,7 @@
   <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
   <td style="padding-left: 0.5em;">
    <div id="projectname">RZ Flexible Software Package Documentation
-   &#160;<span id="projectnumber">Release v4.3.0</span>
+   &#160;<span id="projectnumber">Release v4.3.1</span>
    </div>
   </td>
    <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
@@ -330,6 +330,14 @@ Initial Setup</h2>
 Buffer Modes</h2>
 <p>There are two buffering modes available for duty cycle values - single- and double-buffered. In single buffer mode only the values specified in the <code>duty</code> array element of <a class="el" href="group___r_z_n___t_h_r_e_e___p_h_a_s_e___a_p_i.html#ga7d6bd0e4acf603c85de7fc835961096e">three_phase_duty_cycle_t</a> are used by <a class="el" href="group___r_z_n___g_p_t___t_h_r_e_e___p_h_a_s_e.html#ga17a5ead483eb9c65c1c0e6aae4e968b0">R_GPT_THREE_PHASE_DutyCycleSet</a>. At the next trough or crest event the output duty cycle will be internally updated to the set values.</p>
 <p>In double buffer mode the <code>duty_buffer</code> array values are used as buffer values for the <code>duty</code> elements. Once passed to <a class="el" href="group___r_z_n___g_p_t___t_h_r_e_e___p_h_a_s_e.html#ga17a5ead483eb9c65c1c0e6aae4e968b0">R_GPT_THREE_PHASE_DutyCycleSet</a>, the next trough or crest event will update the output duty cycle to the values specified in <code>duty</code> as before. However, at the following crest or trough event the output duty cycle will be updated to the values in <code>duty_buffer</code>. This allows the duty cycle for both sides of an asymmetric PWM waveform to be set at only one trough or crest event per period instead of at every event.</p>
+<h2><a class="anchor" id="RZN_r-gpt-three_phase-duty-0-100"></a>
+0% and 100% Duty Cycle</h2>
+<p>When a duty cycle value of 0 or a value equal to the GTPR register value is passed to <a class="el" href="group___r_z_n___g_p_t___t_h_r_e_e___p_h_a_s_e.html#ga17a5ead483eb9c65c1c0e6aae4e968b0">R_GPT_THREE_PHASE_DutyCycleSet</a>, the output is forced to 0% or 100% duty cycle. When the duty cycle is then changed back to a normal value, the output level at the end of the 0% or 100% duty cycle operation serves as the reference for subsequent operation.</p>
+<dl class="section note"><dt>Note</dt><dd>In PWM modes that retain or toggle the output level at the end of a cycle, the output waveform may be inverted when changing from a 0% or 100% duty cycle to a normal duty cycle. This behavior depends on whether the forced output level during the 0% or 100% duty cycle operation matches the reference output level used for normal PWM operation. For example, in Triangle-wave symmetric PWM mode with the GTIOCA stop level set to HIGH:<ul>
+<li>Case 1: When changing from 100% to 75% duty cycle, the forced output level (HIGH) matches the reference output level (HIGH). The expected waveform is produced (75% HIGH and 25% LOW).</li>
+<li>Case 2: When changing from 0% to 75% duty cycle, the forced output level (LOW) differs from the reference output level (HIGH). The output waveform may be inverted (25% HIGH and 75% LOW instead of 75% HIGH and 25% LOW). For more details, refer to the "Function of Output Duty 0% and 100%" section in the hardware manual.</li>
+</ul>
+</dd></dl>
 <h1><a class="anchor" id="RZN_r-gpt-three_phase-examples"></a>
 Examples</h1>
 <h2>GPT Three-Phase Basic Example</h2>
@@ -619,7 +627,7 @@ Typedefs</h2></td></tr>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-        <li class="footer">FSP Release v4.3.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+        <li class="footer">FSP Release v4.3.1 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
   </ul>
 </div>
 </body>
